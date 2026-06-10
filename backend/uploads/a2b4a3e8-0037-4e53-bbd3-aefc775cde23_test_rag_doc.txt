@@ -1,0 +1,16 @@
+Enterprise RAG System - Technical Overview
+
+This document describes the architecture of the Enterprise RAG Dashboard.
+
+The system uses a hybrid search approach combining:
+1. BM25 keyword search for lexical matching
+2. Semantic vector search using OpenAI text-embedding-3-small model
+3. Reciprocal Rank Fusion (RRF) to merge and rerank results
+
+The backend is built with FastAPI and uses ChromaDB as the vector store.
+Authentication is handled via JWT tokens with bcrypt password hashing.
+Documents are chunked using LangChain's RecursiveCharacterTextSplitter with a
+chunk size of 512 tokens and 50 token overlap.
+
+The frontend is a React + Vite application with glassmorphic UI styling,
+featuring real-time SSE streaming for chat responses.
